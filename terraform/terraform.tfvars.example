@@ -1,0 +1,54 @@
+# Terraform Example Variables
+# Copy this file to terraform.tfvars and customize the values
+
+#------------------------------------------------------------------------------
+# Basic Configuration
+#------------------------------------------------------------------------------
+aws_region   = "us-east-1"
+project_name = "cement-plant"
+environment  = "dev"
+
+#------------------------------------------------------------------------------
+# Networking
+#------------------------------------------------------------------------------
+vpc_cidr            = "10.0.0.0/16"
+availability_zones  = ["us-east-1a", "us-east-1b"]
+
+#------------------------------------------------------------------------------
+# Kafka EC2 Instance
+#------------------------------------------------------------------------------
+kafka_instance_type       = "t2.micro"  # Free tier eligible
+kafka_key_pair_public_key = ""          # Optional: Add your public key for SSH access
+assign_elastic_ip         = false       # Set to true for stable IP
+
+#------------------------------------------------------------------------------
+# S3 Configuration
+#------------------------------------------------------------------------------
+s3_bucket_prefix      = "cement-plant"
+enable_s3_versioning  = false  # Set to true for production
+s3_lifecycle_days     = 30
+
+#------------------------------------------------------------------------------
+# Glue Configuration
+#------------------------------------------------------------------------------
+glue_worker_type       = "G.1X"  # G.1X or G.2X
+glue_number_of_workers = 2       # Minimum for Standard worker type
+
+#------------------------------------------------------------------------------
+# Redshift Configuration
+#------------------------------------------------------------------------------
+enable_redshift         = false  # Set to true to create Redshift Serverless
+redshift_database_name  = "cement_plant"
+redshift_admin_username = "admin"
+redshift_admin_password = "CHANGE_ME_StrongPassword123!"  # Change this!
+redshift_base_rpu       = 8  # Minimum RPU for Redshift Serverless
+
+#------------------------------------------------------------------------------
+# Lambda Configuration
+#------------------------------------------------------------------------------
+lambda_memory_size = 256
+
+#------------------------------------------------------------------------------
+# Monitoring
+#------------------------------------------------------------------------------
+alert_email = ""  # Add your email for alerts
